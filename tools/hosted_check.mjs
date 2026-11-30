@@ -6,7 +6,7 @@ import path from "node:path";
 import { startServer } from "./serve_multi.mjs";
 import { launch, openPage } from "./cdp.mjs";
 import { ROOT } from "./env.mjs";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { inspect } from "../core/inspect.js";
 
@@ -14,6 +14,7 @@ const PORT = 8095;
 const HOST = `https://crucible.test:${PORT}`;
 // Throwaway self-signed certificate for crucible.test (runs/ is git-ignored). Needs openssl (ships with Git for Windows).
 const TLS_DIR = path.join(ROOT, "runs", "tls");
+mkdirSync(TLS_DIR, { recursive: true });
 if (!existsSync(path.join(TLS_DIR, "cert.pem"))) {
   execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", path.join(TLS_DIR, "key.pem"), "-out", path.join(TLS_DIR, "cert.pem"), "-days", "30", "-subj", "/CN=crucible.test", "-addext", "subjectAltName=DNS:crucible.test"], { env: { ...process.env, MSYS_NO_PATHCONV: "1" }, stdio: "ignore" });
 }
