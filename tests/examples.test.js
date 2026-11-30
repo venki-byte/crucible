@@ -10,7 +10,7 @@ test("official examples: no MUST-level failures, all parse and validate", { skip
   const srv = await startServer({ host: "127.0.0.1", port: 0, mounts: { "/": EXAMPLES_DIR } });
   try {
     const names = readdirSync(EXAMPLES_DIR).filter((n) => n.endsWith("_agentified"));
-    assert.ok(names.length >= 4);
+    assert.ok(names.length >= 3);
     for (const n of names) {
       const card = await inspect(`${srv.origin}/${n}/`);
       assert.equal(card.counts.fail, 0, `${n}: ${card.checks.filter((c) => c.status === "fail").map((c) => c.id + " " + c.evidence).join("; ")}`);

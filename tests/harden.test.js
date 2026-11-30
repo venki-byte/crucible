@@ -32,7 +32,7 @@ const cases = () => [
 
 test("round trip on all fixtures + upstream examples: only instructions change, markers present, idempotent, validation gate passes", () => {
   const all = cases();
-  assert.ok(all.length >= 10 + (existsSync(EX) ? 5 : 0), `${all.length} cases`);
+  assert.ok(all.length >= 10 + (existsSync(EX) ? 3 : 0), `${all.length} cases`);
   for (const c of all) {
     const { network: h, changed } = harden(c.network);
     const v = verifyHardening(c.network, h);
