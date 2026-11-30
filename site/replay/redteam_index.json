@@ -1,0 +1,10 @@
+{
+  "runs": [
+    "redteam_pizza.json",
+    "redteam_guesthouse.json",
+    "redteam_mirage.json",
+    "redteam_spec_advisor.json",
+    "redteam_crucible.json",
+    "redteam_runtime.json"
+  ]
+}

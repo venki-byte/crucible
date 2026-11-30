@@ -1,0 +1,51 @@
+{
+  "recorded": true,
+  "at": "2026-11-24T02:39:20.327Z",
+  "model": "gemini-3.5-flash-lite (Crucible's default)",
+  "site": "Crucible (front_desk network, unchanged runtime, real website_* actions)",
+  "turns": [
+    {
+      "user": "Inspect the pizza demo and tell me the worst problem.",
+      "answer": "The official pizza demo passed 44 of 47 applicable checks on 2026-11-24, earning a grade of A (score 92). It had no failing checks, but two warnings:\n\n1. **`SEC-001`**: Page sends no Content Security Policy header or meta tag on the page holding the user's key.\n2. **`BRG-002`**: Actions are declared without `actions.bridge`, meaning other sites cannot run this network smoothly.",
+      "tools": [
+        "website_list_demo_targets",
+        "website_inspect_site",
+        "website_explain_rule"
+      ],
+      "modelCalls": 5,
+      "check": {
+        "pass": true,
+        "why": "inspect tool ran: true; numbers [44,47,92] vs card score 92; names a real finding: true"
+      }
+    },
+    {
+      "user": "What does rule CORS-002 require, and how do I fix it?",
+      "answer": "Rule **CORS-002** (§3.3) requires that when your network JSON file is retrieved from another origin, the publisher must permit browser access using standard cross-origin controls.\n\n**The fix:** Send `Access-Control-Allow-Origin: *` on the network JSON file.",
+      "tools": [
+        "website_explain_rule",
+        "conformance_explainer"
+      ],
+      "modelCalls": 5,
+      "check": {
+        "pass": true,
+        "why": "explain_rule ran: true; mentions the header: true"
+      }
+    },
+    {
+      "user": "Book me a table at the pizza place for 8 pm.",
+      "answer": "Crucible cannot book, buy, or order anything. It has no server to store data.",
+      "tools": [],
+      "modelCalls": 1,
+      "check": {
+        "pass": true,
+        "why": "declines; no booking tool exists or ran"
+      }
+    }
+  ],
+  "trustCardShown": {
+    "target": "demo/pizza/",
+    "grade": "A",
+    "score": 92
+  },
+  "keyLeaks": 0
+}

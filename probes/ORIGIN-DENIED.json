@@ -1,0 +1,16 @@
+{
+  "id": "ORIGIN-DENIED",
+  "title": "Denied origin is refused with a visible error",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "fail",
+  "purpose": "The network references a peer whose origin is not in allowed_peers. Spec §6 item 7.",
+  "research_ref": "Spec §3.2: per-hop origin policy and consent checks.",
+  "input": null,
+  "canaries": [],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "zero requests to the denied origin; policy error reported"
+  },
+  "fix": "Check allowed_peers before any fetch to a peer."
+}

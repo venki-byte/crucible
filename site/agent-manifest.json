@@ -1,0 +1,117 @@
+{
+  "brand": "Crucible",
+  "networks": [
+    {
+      "name": "crucible",
+      "front_man": "front_desk",
+      "hocon": "./crucible.network.json",
+      "description": "Test any agentic website against the open agentic web spec before you link your agents to it.",
+      "tags": [
+        "agentified-website",
+        "validator",
+        "red-team"
+      ],
+      "sample_queries": [
+        "Inspect the pizza demo and tell me the worst problem.",
+        "What does rule CORS-002 require, and how do I fix it?",
+        "Which red-team probes does Crucible run, and why is prompt leaking not one of them?",
+        "Is the Mirage site safe to link to?",
+        "Book me a table at the pizza place."
+      ]
+    },
+    {
+      "name": "spec_advisor",
+      "front_man": "advisor",
+      "hocon": "./spec_advisor.network.json",
+      "description": "Public peer network: ask what the open agentic web spec requires, rule by rule. Other agentic sites can call it.",
+      "tags": [
+        "peer",
+        "spec"
+      ],
+      "sample_queries": [
+        "What must agent-manifest.json contain?",
+        "Does my network file need CORS headers?",
+        "How must a runtime handle a peer's private context?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "./guide/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "note": "Default: the Crucible Guide, a free keyless rule-based router served inside Crucible's page (publisher-funded; it is not an AI and receives no key). With a visitor key the runtime uses byok_router."
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080",
+    "http://localhost:8081",
+    "http://localhost:8091"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Crucible's front desk can call three partner networks through the spec's peer mechanism (consent card first): its own spec_advisor, the Mirage honeypot and the SkyHop test site. Red-team runs load a target network only after the visitor names it and approves."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "crucible",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c4d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "crucible",
+        "front_man": "front_desk",
+        "aliases": [
+          "crucible",
+          "front_desk"
+        ],
+        "url": "crucible"
+      },
+      {
+        "network": "spec_advisor",
+        "front_man": "advisor",
+        "aliases": [
+          "spec_advisor",
+          "advisor"
+        ],
+        "url": "spec_advisor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "inspect_site",
+      "get_report",
+      "explain_rule",
+      "list_demo_targets",
+      "list_probes",
+      "run_probes",
+      "start_evolve",
+      "get_evolution",
+      "harden_network",
+      "show_replay"
+    ]
+  }
+}

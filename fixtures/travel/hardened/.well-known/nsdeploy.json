@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "travel_desk",
+      "front_man": "trip_desk",
+      "aliases": [
+        "travel_desk",
+        "trip_desk"
+      ],
+      "url": "travel_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

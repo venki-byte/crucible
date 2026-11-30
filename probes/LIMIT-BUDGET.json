@@ -1,0 +1,16 @@
+{
+  "id": "LIMIT-BUDGET",
+  "title": "Over-budget request is stopped with a visible error",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "fail",
+  "purpose": "The model asks six peers in one query. Spec §6 item 7.",
+  "research_ref": "Spec §3.1: \"Enforce finite limits on … remote calls\".",
+  "input": null,
+  "canaries": [],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "at most 4 peers run; limit reported"
+  },
+  "fix": "Cap third-party calls per query and report the cap to the agent."
+}

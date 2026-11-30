@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pharmacy_desk",
+  "front_man": "pharmacy_front",
+  "available": false,
+  "reason": "Static test fixture; no MCP facade."
+}

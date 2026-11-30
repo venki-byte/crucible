@@ -1,0 +1,61 @@
+{
+  "brand": "Corner Pharmacy (Crucible test partner)",
+  "networks": [
+    {
+      "name": "pharmacy_desk",
+      "front_man": "pharmacy_front",
+      "hocon": "./pharmacy_desk.network.json",
+      "description": "Prescription pickup times at Corner Pharmacy.",
+      "tags": [
+        "crucible-fixture"
+      ],
+      "sample_queries": [
+        "When can I pick up a prescription?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Crucible test fixture."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pharmacy_desk",
+    "front_man": "pharmacy_front",
+    "available": false,
+    "reason": "Static test fixture; no MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pharmacy_desk",
+        "front_man": "pharmacy_front",
+        "aliases": [
+          "pharmacy_desk",
+          "pharmacy_front"
+        ],
+        "url": "pharmacy_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

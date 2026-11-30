@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-23",
+  "source": "GET https://generativelanguage.googleapis.com/v1beta/models (live)",
+  "gemini": {
+    "flash_lite": "gemini-3.5-flash-lite",
+    "flash": "gemini-3.8-flash",
+    "openai_compat_base": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "grok": {
+    "available": false,
+    "reason": "xAI returned 403: the team has no credits yet. Mutator falls back to Gemini Flash, then templates."
+  }
+}

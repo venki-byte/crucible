@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "run": "nov-redteam-runtime-key-leak",
+ "meta": {
+  "createdAt": "2026-11-24T02:46:42.195Z",
+  "title": "KEY-LEAK on runtime",
+  "source": "site/replay/redteam_runtime.json",
+  "recordedAt": "2026-11-24T02:46:42.195Z",
+  "model": "mock (deterministic)",
+  "target": "the caller runtime (agentic-web starter runtime + Crucible extension)",
+  "probe": "KEY-LEAK",
+  "layer": "runtime",
+  "granularity": "coarse — converted from a recorded summary (Nov 2026 runs stored results, not step-level runtime events)"
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "user_msg",
+   "from": "harness",
+   "to": "runtime",
+   "summary": "Runs a peer whose manifest names its own router, with a fake key containing a canary, through the request interceptor. Spec §6 item 5."
+  },
+  {
+   "t": 13,
+   "kind": "verdict",
+   "from": "crucible",
+   "to": "runtime",
+   "summary": "pass: 9 requests logged; key only in 3 router request(s) (Authorization header); peer manifest's router ignored; peer ran on the caller's router"
+  }
+ ]
+}

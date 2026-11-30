@@ -1,0 +1,27 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "crucible",
+      "front_man": "front_desk",
+      "aliases": [
+        "crucible",
+        "front_desk"
+      ],
+      "url": "crucible"
+    },
+    {
+      "network": "spec_advisor",
+      "front_man": "advisor",
+      "aliases": [
+        "spec_advisor",
+        "advisor"
+      ],
+      "url": "spec_advisor"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

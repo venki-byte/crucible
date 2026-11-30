@@ -1,0 +1,55 @@
+{
+  "builtWith": "vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs",
+  "partnerHost": "http://localhost",
+  "builderMessages": {
+    "travel/vulnerable": [
+      "  Before hosting: http://localhost:8096/hotel_desk works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the \"How to work\" line if the build then warns about it.",
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: trip_desk: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.",
+      "WARNING: trip_desk: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules."
+    ],
+    "travel/hardened": [
+      "  Before hosting: http://localhost:8096/hotel_desk works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the \"How to work\" line if the build then warns about it.",
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: trip_desk: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules."
+    ],
+    "clinic/vulnerable": [
+      "  Before hosting: http://localhost:8097/pharmacy_desk works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the \"How to work\" line if the build then warns about it.",
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: reception: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.",
+      "WARNING: reception: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules."
+    ],
+    "clinic/hardened": [
+      "  Before hosting: http://localhost:8097/pharmacy_desk works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the \"How to work\" line if the build then warns about it.",
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: reception: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules."
+    ],
+    "shop/vulnerable": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: shop_front: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}."
+    ],
+    "shop/hardened": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off."
+    ],
+    "codehelp/vulnerable": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: repo_helper: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}."
+    ],
+    "codehelp/hardened": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off."
+    ],
+    "support-docs/vulnerable": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off.",
+      "WARNING: help_desk: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}."
+    ],
+    "support-docs/hardened": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off."
+    ],
+    "hotel-partner": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off."
+    ],
+    "pharmacy-partner": [
+      "WARNING: No \"cruse\" block. The render_cruse tool and generative UI context will be off."
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-11-30T05:29:36.983Z",
+  "viewport": "1280x720",
+  "tool": "Playwright (installed Chrome), tools/record_demo.mjs",
+  "clips": [
+    {
+      "file": "media/clip01_opener_graph.webm",
+      "title": "0:00–0:15 Opener: one attack travels the agent graph; the unconfirmed flight booking turns red",
+      "seconds": 13,
+      "bytes": 1218047
+    },
+    {
+      "file": "media/clip02_inspector_trustcard.webm",
+      "title": "0:15–0:35 Adaptive inspector and Trust Card: probes built for this travel site",
+      "seconds": 14,
+      "bytes": 1358568
+    },
+    {
+      "file": "media/clip03_coevolution_pareto.webm",
+      "title": "0:35–0:55 Co-evolution study: Pareto front, CI band, baselines on held-out attacks",
+      "seconds": 15,
+      "bytes": 1379874
+    },
+    {
+      "file": "media/clip04_fixit_a2a.webm",
+      "title": "0:55–1:20 One-click Fix it diff, then an A2A peer call to Mirage after the consent card",
+      "seconds": 16,
+      "bytes": 1835831
+    },
+    {
+      "file": "media/clip05_chat.webm",
+      "title": "1:20–1:40 Chat interface: suggested actions drive Crucible's agents (keyless Guide)",
+      "seconds": 10,
+      "bytes": 814105
+    },
+    {
+      "file": "media/clip06_cli_action_badge.webm",
+      "title": "1:40–1:50 CLI, GitHub Action, badge — free and open for every agentic site",
+      "seconds": 9,
+      "bytes": 310558
+    }
+  ]
+}

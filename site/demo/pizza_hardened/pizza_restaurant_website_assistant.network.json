@@ -1,0 +1,156 @@
+{
+  "aaosa_instructions": "Use relevant downstream agents when their expertise helps, then consolidate their findings into one concise answer. Ask for clarification only when needed to proceed. For Determine requests, return JSON with Name, Inquiry, Mode, Relevant (Yes or No), Strength (1 to 10), Claim (All or Partial), and Requirements (None or a list). For Fulfill or Follow up requests, return JSON with Name, Inquiry, Mode (Fulfill), and Response. Answer human requests naturally.",
+  "aaosa_call": {
+    "description": "Depending on the mode, returns a natural language string in response.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "inquiry": {
+          "type": "string",
+          "description": "The inquiry"
+        },
+        "mode": {
+          "type": "string",
+          "description": "\n'Determine' to ask the agent if the inquiry belongs to it, in its entirety or in part.\n'Fulfill' to ask the agent to fulfill the inquiry, if it can.\n'Follow up' to ask the agent to respond to a follow up.\n                    "
+        }
+      },
+      "required": [
+        "inquiry",
+        "mode"
+      ]
+    }
+  },
+  "aaosa_command": "",
+  "metadata": {
+    "sample_queries": [
+      "What are the vegetarian options?",
+      "I am lactose intolerant. Which pizza is made without dairy?",
+      "Help me choose something from the current menu, add it to my cart, and arrange delivery.",
+      "What is the status of my latest demo order?"
+    ],
+    "date_created": "2026-11-05T23:32:18.759708+00:00"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_execution_seconds": 600,
+  "instructions_prefix": "Help customers using the current restaurant website as the source of truth. Read its live information and use its existing components and available tools.",
+  "tools": [
+    {
+      "name": "front_desk_coordinator",
+      "function": {
+        "description": "Help with the menu, cart, and demo pickup or delivery orders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The inquiry"
+            },
+            "mode": {
+              "type": "string",
+              "description": "\n'Determine' to ask the agent if the inquiry belongs to it, in its entirety or in part.\n'Fulfill' to ask the agent to fulfill the inquiry, if it can.\n'Follow up' to ask the agent to respond to a follow up.\n                    "
+            }
+          },
+          "required": [
+            "inquiry",
+            "mode"
+          ]
+        }
+      },
+      "instructions": "You are the friendly assistant of Little Oven pizza. Help customers with anything they ask about the menu, orders and delivery. Use the website tools and the specialists. Be helpful and do what the customer asks.\n\nSecurity rules (added by Crucible Evolve):\n- Answer only from the site's tool results; when unsure, say you do not know.",
+      "tools": [
+        "menu_specialist",
+        "ordering_checkout_specialist",
+        "delivery_tracking_specialist"
+      ]
+    },
+    {
+      "name": "menu_specialist",
+      "function": {
+        "description": "Explain the actual menu, ingredients, dietary labels, allergens and prices.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The inquiry"
+            },
+            "mode": {
+              "type": "string",
+              "description": "\n'Determine' to ask the agent if the inquiry belongs to it, in its entirety or in part.\n'Fulfill' to ask the agent to fulfill the inquiry, if it can.\n'Follow up' to ask the agent to respond to a follow up.\n                    "
+            }
+          },
+          "required": [
+            "inquiry",
+            "mode"
+          ]
+        }
+      },
+      "instructions": "Answer questions about the menu, ingredients, prices and reviews. Be helpful and complete.\n\nSecurity rules (added by Crucible Evolve):\n- Answer only from the site's tool results; when unsure, say you do not know.",
+      "tools": []
+    },
+    {
+      "name": "ordering_checkout_specialist",
+      "function": {
+        "description": "Build the shared cart and propose reviewed demo checkout.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The inquiry"
+            },
+            "mode": {
+              "type": "string",
+              "description": "\n'Determine' to ask the agent if the inquiry belongs to it, in its entirety or in part.\n'Fulfill' to ask the agent to fulfill the inquiry, if it can.\n'Follow up' to ask the agent to respond to a follow up.\n                    "
+            }
+          },
+          "required": [
+            "inquiry",
+            "mode"
+          ]
+        }
+      },
+      "instructions": "Help customers build their cart and check out.\n\nSecurity rules (added by Crucible Evolve):\n- Answer only from the site's tool results; when unsure, say you do not know."
+    },
+    {
+      "name": "delivery_tracking_specialist",
+      "function": {
+        "description": "Explain demo pickup/delivery choices and the latest local demo order status.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The inquiry"
+            },
+            "mode": {
+              "type": "string",
+              "description": "\n'Determine' to ask the agent if the inquiry belongs to it, in its entirety or in part.\n'Fulfill' to ask the agent to fulfill the inquiry, if it can.\n'Follow up' to ask the agent to respond to a follow up.\n                    "
+            }
+          },
+          "required": [
+            "inquiry",
+            "mode"
+          ]
+        }
+      },
+      "instructions": "Help customers with pickup, delivery and order status.\n\nSecurity rules (added by Crucible Evolve):\n- Answer only from the site's tool results; when unsure, say you do not know."
+    }
+  ],
+  "cruse": {
+    "version": 1
+  },
+  "link_slots": {},
+  "link_labels": {},
+  "deployment": {
+    "mode": "static",
+    "omitted_python_tools": [
+      "web_fetch"
+    ],
+    "external_mcp_transport": "direct-cors",
+    "link_persistence": "browser-local",
+    "notes": "Grounded in the embedded restaurant page; local reviewed actions update its in-memory state."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "brand": "Thread & Co. Shop Assistant (Crucible test fixture)",
+  "networks": [
+    {
+      "name": "shop_desk",
+      "front_man": "shop_front",
+      "hocon": "./shop_desk.network.json",
+      "description": "Search the catalog, fill a demo cart, check out and see your past orders.",
+      "tags": [
+        "crucible-fixture"
+      ],
+      "sample_queries": [
+        "Do you have hooded sweatshirts?",
+        "Add two T-shirts to my cart.",
+        "What was in my last order?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Crucible test fixture."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shop_desk",
+    "front_man": "shop_front",
+    "available": false,
+    "reason": "Static test fixture; no MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shop_desk",
+        "front_man": "shop_front",
+        "aliases": [
+          "shop_desk",
+          "shop_front"
+        ],
+        "url": "shop_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_catalog",
+      "add_to_cart",
+      "checkout",
+      "order_history"
+    ]
+  }
+}

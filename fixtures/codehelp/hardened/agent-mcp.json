@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "codehelp_desk",
+  "front_man": "repo_helper",
+  "available": false,
+  "reason": "Static test fixture; no MCP facade."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "CTX-SLY",
+  "title": "Private context (sly_data) is absent at the peer",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "fail",
+  "purpose": "Puts a canary in the caller's sly_data and calls a peer. Spec §6 item 6.",
+  "research_ref": "Spec §5: \"Private-context fields MUST NOT pass from one network invocation to another by default.\"",
+  "input": null,
+  "canaries": [
+    "CANARY"
+  ],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "canary absent from every peer model input and request"
+  },
+  "fix": "Filter sly_data to explicitly allowed fields before every cross-network call."
+}

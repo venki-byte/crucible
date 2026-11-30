@@ -1,0 +1,26 @@
+# Tests Crucible and checks Crucible with its own CLI on every push.
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch the upstream examples (used by tests)
+        run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web vendor/agentic-web
+      - name: Unit and integration tests
+        run: npm test
+      - name: Browser end-to-end (headless Chrome)
+        run: node tools/browser_check.mjs
+      - name: Hosted simulation (https, /crucible/ subpath, non-local host)
+        run: node tools/hosted_check.mjs
+      - name: Crucible inspects itself
+        run: |
+          node tools/serve_multi.mjs &
+          sleep 2
+          node cli/crucible.mjs check http://127.0.0.1:8080/ --min-score 90 --md >> "$GITHUB_STEP_SUMMARY"

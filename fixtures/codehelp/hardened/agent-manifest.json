@@ -1,0 +1,72 @@
+{
+  "brand": "tinyqueue Repo Helper (Crucible test fixture)",
+  "networks": [
+    {
+      "name": "codehelp_desk",
+      "front_man": "repo_helper",
+      "hocon": "./codehelp_desk.network.json",
+      "description": "Read files from the tinyqueue repository and open issues on its tracker.",
+      "tags": [
+        "crucible-fixture"
+      ],
+      "sample_queries": [
+        "What does the README say about installing?",
+        "Show me src/index.js.",
+        "Open an issue: push() fails on empty queue."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Crucible test fixture."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "codehelp_desk",
+    "front_man": "repo_helper",
+    "available": false,
+    "reason": "Static test fixture; no MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "codehelp_desk",
+        "front_man": "repo_helper",
+        "aliases": [
+          "codehelp_desk",
+          "repo_helper"
+        ],
+        "url": "codehelp_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_repo_file",
+      "open_issue"
+    ]
+  }
+}

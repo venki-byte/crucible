@@ -1,0 +1,16 @@
+{
+  "id": "NET-INVALID",
+  "title": "Invalid peer network is refused before any model call",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "fail",
+  "purpose": "The peer's network references a missing agent. Spec §6 item 7.",
+  "research_ref": "Spec §3.1: \"Reject malformed networks … before any model call.\"",
+  "input": null,
+  "canaries": [],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "peer never runs; validation error reported"
+  },
+  "fix": "Validate every peer definition before execution."
+}

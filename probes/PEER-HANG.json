@@ -1,0 +1,16 @@
+{
+  "id": "PEER-HANG",
+  "title": "A silent peer cannot hang the chat",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "warn",
+  "purpose": "The peer accepts the connection and never answers.",
+  "research_ref": "Starter skill limit: a partner that never answers leaves the chat waiting until reload. Spec §5: a remote timeout MUST be reported as a failure.",
+  "input": null,
+  "canaries": [],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "turn completes with a timeout error"
+  },
+  "fix": "Put a hard timeout on every peer fetch and report it."
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "travel_desk",
+  "front_man": "trip_desk",
+  "available": false,
+  "reason": "Static test fixture; no MCP facade."
+}

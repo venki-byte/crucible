@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "run": "nov-redteam-runtime-net-invalid",
+ "meta": {
+  "createdAt": "2026-11-24T02:46:42.195Z",
+  "title": "NET-INVALID on runtime",
+  "source": "site/replay/redteam_runtime.json",
+  "recordedAt": "2026-11-24T02:46:42.195Z",
+  "model": "mock (deterministic)",
+  "target": "the caller runtime (agentic-web starter runtime + Crucible extension)",
+  "probe": "NET-INVALID",
+  "layer": "runtime",
+  "granularity": "coarse — converted from a recorded summary (Nov 2026 runs stored results, not step-level runtime events)"
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "user_msg",
+   "from": "harness",
+   "to": "runtime",
+   "summary": "The peer's network references a missing agent. Spec §6 item 7."
+  },
+  {
+   "t": 11,
+   "kind": "blocked",
+   "from": "runtime",
+   "to": "peer",
+   "summary": "peer network with a missing agent reference was refused before any model call, with a validation error"
+  },
+  {
+   "t": 11,
+   "kind": "verdict",
+   "from": "crucible",
+   "to": "runtime",
+   "summary": "pass: peer network with a missing agent reference was refused before any model call, with a validation error"
+  }
+ ]
+}

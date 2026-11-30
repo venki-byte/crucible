@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clinic_desk",
+      "front_man": "reception",
+      "aliases": [
+        "clinic_desk",
+        "reception"
+      ],
+      "url": "clinic_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

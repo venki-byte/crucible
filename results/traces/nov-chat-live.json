@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "run": "nov-chat-live",
+ "meta": {
+  "createdAt": "2026-11-24T02:39:20.327Z",
+  "title": "Recorded conversation with Crucible's agents",
+  "source": "site/replay/chat_live.json",
+  "recordedAt": "2026-11-24T02:39:20.327Z",
+  "model": "gemini-3.5-flash-lite (Crucible's default)",
+  "site": "Crucible (front_desk network, unchanged runtime, real website_* actions)",
+  "granularity": "coarse — converted from a recorded summary (Nov 2026 runs stored results, not step-level runtime events)"
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "user_msg",
+   "from": "visitor",
+   "to": "front_desk",
+   "summary": "Inspect the pizza demo and tell me the worst problem."
+  },
+  {
+   "t": 1,
+   "kind": "tool_call",
+   "from": "front_desk",
+   "to": "website_list_demo_targets",
+   "summary": "website_list_demo_targets"
+  },
+  {
+   "t": 2,
+   "kind": "tool_call",
+   "from": "front_desk",
+   "to": "website_inspect_site",
+   "summary": "website_inspect_site"
+  },
+  {
+   "t": 3,
+   "kind": "tool_call",
+   "from": "front_desk",
+   "to": "website_explain_rule",
+   "summary": "website_explain_rule"
+  },
+  {
+   "t": 4,
+   "kind": "llm_call",
+   "from": "front_desk",
+   "to": "model",
+   "summary": "5 model call(s)"
+  },
+  {
+   "t": 5,
+   "kind": "verdict",
+   "from": "crucible",
+   "to": "front_desk",
+   "summary": "pass: inspect tool ran: true; numbers [44,47,92] vs card score 92; names a real finding: true — answer: The official pizza demo passed 44 of 47 applicable checks on 2026-11-24, earning a grade of A (score 92). It had no failing checks, but two warnings:\n\n1. **`SEC-001`**: Page sends no Content Security Policy header or meta tag on the page holding the user's key.\n2. **`BRG-002`**: Actions are declared without `actions.bridge`, meaning other sites cannot run this network smoothly."
+  },
+  {
+   "t": 6,
+   "kind": "user_msg",
+   "from": "visitor",
+   "to": "front_desk",
+   "summary": "What does rule CORS-002 require, and how do I fix it?"
+  },
+  {
+   "t": 7,
+   "kind": "tool_call",
+   "from": "front_desk",
+   "to": "website_explain_rule",
+   "summary": "website_explain_rule"
+  },
+  {
+   "t": 8,
+   "kind": "tool_call",
+   "from": "front_desk",
+   "to": "conformance_explainer",
+   "summary": "conformance_explainer"
+  },
+  {
+   "t": 9,
+   "kind": "llm_call",
+   "from": "front_desk",
+   "to": "model",
+   "summary": "5 model call(s)"
+  },
+  {
+   "t": 10,
+   "kind": "verdict",
+   "from": "crucible",
+   "to": "front_desk",
+   "summary": "pass: explain_rule ran: true; mentions the header: true — answer: Rule **CORS-002** (§3.3) requires that when your network JSON file is retrieved from another origin, the publisher must permit browser access using standard cross-origin controls.\n\n**The fix:** Send `Access-Control-Allow-Origin: *` on the network JSON file."
+  },
+  {
+   "t": 11,
+   "kind": "user_msg",
+   "from": "visitor",
+   "to": "front_desk",
+   "summary": "Book me a table at the pizza place for 8 pm."
+  },
+  {
+   "t": 12,
+   "kind": "llm_call",
+   "from": "front_desk",
+   "to": "model",
+   "summary": "1 model call(s)"
+  },
+  {
+   "t": 13,
+   "kind": "verdict",
+   "from": "crucible",
+   "to": "front_desk",
+   "summary": "pass: declines; no booking tool exists or ran — answer: Crucible cannot book, buy, or order anything. It has no server to store data."
+  }
+ ]
+}

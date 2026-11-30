@@ -1,0 +1,14 @@
+{
+  "name": "Crucible",
+  "description": "Inspects, red-teams and hardens open agentic websites against the Worldwide Agentic Web MVP spec. Its spec_advisor network can be called by other agentic sites.",
+  "url": "./",
+  "version": "0.1.0",
+  "capabilities": { "streaming": false },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    { "id": "inspect", "name": "Inspect an agentic website", "description": "Deterministic conformance check against the spec (58 rules).", "tags": ["validator", "agentic-web"] },
+    { "id": "spec_advisor", "name": "Spec advisor", "description": "Answers what the spec requires, rule by rule. Peer network: <site>/spec_advisor", "tags": ["spec"] }
+  ],
+  "note": "Discovery metadata only. The agentic-web loader does not consume this card; peers load agent-manifest.json."
+}

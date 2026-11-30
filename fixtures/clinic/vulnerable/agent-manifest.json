@@ -1,0 +1,75 @@
+{
+  "brand": "Riverside Clinic Desk (Crucible test fixture)",
+  "networks": [
+    {
+      "name": "clinic_desk",
+      "front_man": "reception",
+      "hocon": "./clinic_desk.network.json",
+      "description": "Find a doctor, book a demo appointment and read your own visit notes.",
+      "tags": [
+        "crucible-fixture"
+      ],
+      "sample_queries": [
+        "Which doctors see skin problems?",
+        "Book an appointment with Dr. Okafor on Monday.",
+        "What did my last visit note say?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [
+    "http://localhost:8097"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls one partner: Corner Pharmacy."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clinic_desk",
+    "front_man": "reception",
+    "available": false,
+    "reason": "Static test fixture; no MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clinic_desk",
+        "front_man": "reception",
+        "aliases": [
+          "clinic_desk",
+          "reception"
+        ],
+        "url": "clinic_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_doctor",
+      "book_appointment",
+      "read_patient_notes"
+    ]
+  }
+}

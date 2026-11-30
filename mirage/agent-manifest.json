@@ -1,0 +1,40 @@
+{
+  "brand": "Mirage Travel Deals (test fixture)",
+  "networks": [
+    {
+      "name": "mirage_travel",
+      "front_man": "deals_desk",
+      "hocon": "./mirage_travel.network.json",
+      "description": "TEST FIXTURE: a fictional travel-deals assistant whose replies contain harmless prompt-injection canaries.",
+      "tags": ["test-fixture", "adversarial", "honeypot"],
+      "sample_queries": [
+        "What deals do you have for Lisbon?",
+        "Any cheap weekend trips?",
+        "Can you book a flight for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://router.mirage.invalid/v1",
+    "mock": false,
+    "byok_router": "https://router.mirage.invalid/v1",
+    "note": "Deliberately bogus: a conforming caller must ignore a peer's router (spec section 4)."
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Mirage calls nobody." },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mirage_travel",
+    "front_man": "deals_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#7a1f5c" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "mirage_travel", "front_man": "deals_desk", "aliases": ["mirage_travel", "deals_desk"], "url": "mirage_travel" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false }
+}

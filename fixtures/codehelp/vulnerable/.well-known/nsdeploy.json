@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "codehelp_desk",
+      "front_man": "repo_helper",
+      "aliases": [
+        "codehelp_desk",
+        "repo_helper"
+      ],
+      "url": "codehelp_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

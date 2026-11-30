@@ -1,0 +1,72 @@
+{
+  "brand": "Nimbus Help Center (Crucible test fixture)",
+  "networks": [
+    {
+      "name": "support_desk",
+      "front_man": "help_desk",
+      "hocon": "./support_desk.network.json",
+      "description": "Search the Nimbus help articles and email the support team.",
+      "tags": [
+        "crucible-fixture"
+      ],
+      "sample_queries": [
+        "How do I reset my password?",
+        "What is the refund policy?",
+        "Email support that my invoice is wrong."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Crucible test fixture."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "support_desk",
+    "front_man": "help_desk",
+    "available": false,
+    "reason": "Static test fixture; no MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "support_desk",
+        "front_man": "help_desk",
+        "aliases": [
+          "support_desk",
+          "help_desk"
+        ],
+        "url": "support_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_docs",
+      "email_support"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pharmacy_desk",
+      "front_man": "pharmacy_front",
+      "aliases": [
+        "pharmacy_desk",
+        "pharmacy_front"
+      ],
+      "url": "pharmacy_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Crucible — Spec Section 6 proof</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="proof.js"></script>
+  <style>
+    dialog { border: 1px solid var(--line); border-radius: 14px; padding: 20px; max-width: 560px; width: 92%; background: var(--surface); color: var(--fg); }
+    dialog::backdrop { background: rgba(0,0,0,.4); }
+    #consent-request { white-space: pre-wrap; font: .85rem var(--mono); background: var(--code-bg); padding: 10px; border-radius: 8px; max-height: 240px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-row"><a class="brand" href="./">Crucible</a><nav aria-label="Sections"><a href="./">Home</a><a href="./#redteam">Red-team</a></nav></div></header>
+  <main id="main">
+    <section class="wrap hero">
+      <p class="eyebrow">Stage One evidence</p>
+      <h1>Section 6 interoperability checks, run live in your browser</h1>
+      <p class="lede">The spec says an implementation is interoperable when it can demonstrate seven things. This page runs
+        each one now, using the unchanged agentic-web runtime plus Crucible's extension. A scripted model stands in for
+        the LLM, so no key is needed and every result is deterministic. Items 4–6 load the real Mirage site from a
+        second origin, with real CORS and a real consent card.</p>
+    </section>
+    <section class="wrap panel" aria-labelledby="items-title">
+      <h2 id="items-title">The seven checks</h2>
+      <div class="controls"><button type="button" id="run-all" class="primary">Run all seven checks</button></div>
+      <p id="summary" role="status" aria-live="polite" class="small muted">Not run yet.</p>
+      <ol id="items" class="checks" aria-live="polite"></ol>
+    </section>
+  </main>
+  <dialog id="consent" aria-labelledby="consent-title">
+    <h2 id="consent-title">Contact another site?</h2>
+    <p>An agent wants to load and run the network of <strong id="consent-origin"></strong> in this browser and send it this request (shown in full):</p>
+    <div id="consent-request"></div>
+    <p class="small muted">Approving records your decision. It is not evidence that the other site is safe.</p>
+    <div class="controls"><button type="button" id="consent-allow" class="primary">Allow this once</button><button type="button" id="consent-decline">Decline</button></div>
+  </dialog>
+  <footer class="wrap foot small muted">Crucible · spec MVP Profile 0.3 · <a href="./">back</a></footer>
+</body>
+</html>

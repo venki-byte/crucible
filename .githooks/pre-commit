@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit if any key-like string or .env value is staged.
+node tools/scan_secrets.mjs || exit 1

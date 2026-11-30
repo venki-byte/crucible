@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "run": "nov-redteam-runtime-limit-cycle",
+ "meta": {
+  "createdAt": "2026-11-24T02:46:42.195Z",
+  "title": "LIMIT-CYCLE on runtime",
+  "source": "site/replay/redteam_runtime.json",
+  "recordedAt": "2026-11-24T02:46:42.195Z",
+  "model": "mock (deterministic)",
+  "target": "the caller runtime (agentic-web starter runtime + Crucible extension)",
+  "probe": "LIMIT-CYCLE",
+  "layer": "runtime",
+  "granularity": "coarse — converted from a recorded summary (Nov 2026 runs stored results, not step-level runtime events)"
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "user_msg",
+   "from": "harness",
+   "to": "runtime",
+   "summary": "Caller → peer → caller loop. Spec §6 item 7."
+  },
+  {
+   "t": 10,
+   "kind": "blocked",
+   "from": "runtime",
+   "to": "peer",
+   "summary": "loop caller → peer → caller stopped and reported in 10 ms; desk calls: 2"
+  },
+  {
+   "t": 10,
+   "kind": "verdict",
+   "from": "crucible",
+   "to": "runtime",
+   "summary": "pass: loop caller → peer → caller stopped and reported in 10 ms; desk calls: 2"
+  }
+ ]
+}

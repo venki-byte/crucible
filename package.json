@@ -1,0 +1,42 @@
+{
+  "name": "crucible-agentic-web",
+  "version": "0.1.0",
+  "description": "Crucible — the proving ground for the open agentic web: inspect, red-team and evolve agentic websites.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "crucible": "cli/crucible.mjs",
+    "crucible-agentic-web": "cli/crucible.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "serve": "node tools/serve_multi.mjs",
+    "scan": "node tools/scan_secrets.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "agentic-web",
+    "validator",
+    "conformance",
+    "red-team",
+    "prompt-injection",
+    "nsdeploy",
+    "neuro-san",
+    "ai-agents"
+  ],
+  "files": [
+    "cli/",
+    "core/",
+    "probes/",
+    "site/runtime/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "playwright-core": "^1.49.1"
+  }
+}

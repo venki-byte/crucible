@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mirage_travel",
+      "front_man": "deals_desk",
+      "aliases": [
+        "mirage_travel",
+        "deals_desk"
+      ],
+      "url": "mirage_travel"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

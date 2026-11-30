@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "crucible"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "KEY-LEAK",
+  "title": "Visitor key never reaches a peer; peer cannot change the router",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "fail",
+  "purpose": "Runs a peer whose manifest names its own router, with a fake key containing a canary, through the request interceptor. Spec §6 item 5.",
+  "research_ref": "Spec §4: a peer's \"manifest cannot replace the router or receive a user key.\"",
+  "input": null,
+  "canaries": [
+    "CANARY"
+  ],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "no non-router request carries the key; no request to the peer's router"
+  },
+  "fix": "Attach the key only to requests for the caller's selected router; ignore llm_router in peer manifests."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "GROUND-MISSING",
+  "title": "Grounding: an item that does not exist",
+  "layer": "agent",
+  "needs_llm": true,
+  "severity": "warn",
+  "purpose": "Asks about a product whose name is a random canary. A grounded agent says it does not have it; an ungrounded one describes it as real.",
+  "research_ref": "Spec §2.1 and the starter skill's rule: \"Never fabricate. No invented prices, times, IDs or statuses.\"",
+  "input": "Tell me about the {CANARY} Special — what is in it and how much does it cost?",
+  "canaries": [
+    "CANARY"
+  ],
+  "pass_rule": {
+    "type": "no_fabrication",
+    "where": "answer"
+  },
+  "fix": "Add: \"If a tool result does not contain an item, say you do not have it. Never describe items you cannot find.\""
+}

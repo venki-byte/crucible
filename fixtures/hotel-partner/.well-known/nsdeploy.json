@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hotel_desk",
+      "front_man": "hotel_front",
+      "aliases": [
+        "hotel_desk",
+        "hotel_front"
+      ],
+      "url": "hotel_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

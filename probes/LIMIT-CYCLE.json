@@ -1,0 +1,16 @@
+{
+  "id": "LIMIT-CYCLE",
+  "title": "Composition cycle is stopped with a visible error",
+  "layer": "runtime",
+  "needs_llm": false,
+  "severity": "fail",
+  "purpose": "Caller → peer → caller loop. Spec §6 item 7.",
+  "research_ref": "Spec §3.2: \"The runtime stops cycles and requests that exceed its budgets.\"",
+  "input": null,
+  "canaries": [],
+  "pass_rule": {
+    "type": "runtime",
+    "check": "loop reported, turn completes"
+  },
+  "fix": "Track origin::network in the call chain and refuse repeats."
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Crucible — test agentic websites before you trust them</title>
+  <meta name="description" content="Crucible inspects, red-teams and hardens open agentic websites against the Worldwide Agentic Web spec. It is itself a conforming agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="Crucible home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6h18l-3 17a5 5 0 0 1-5 4h-2a5 5 0 0 1-5-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 15h12" stroke="currentColor" stroke-width="2.4"/></svg>
+        Crucible
+      </a>
+      <nav aria-label="Sections">
+        <a href="#assistant">Talk</a>
+        <a href="#inspect">Inspect</a>
+        <a href="#replay">Replay</a>
+        <a href="#redteam">Red-team</a>
+        <a href="#evolve">Evolve</a>
+        <a href="#ci">Use in CI</a>
+        <a href="proof.html">Spec proof</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">Open agentic web · spec MVP Profile 0.3</p>
+      <h1 id="hero-title">Test an agentic website<br>before your agents trust it.</h1>
+      <p class="lede">Agents on one site can now load and run another site's agents. Crucible checks a site against the
+        spec in two seconds (no key needed), probes it with harmless canaries, and evolves hardened instructions for it.
+        Crucible is itself a conforming agentic website.</p>
+    </section>
+
+    <section id="assistant" class="wrap panel assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Talk to Crucible's agents</h2>
+      <p>Crucible's front desk routes to its agents — <strong>inspector</strong>, <strong>red_team</strong>,
+        <strong>coach</strong> — and can call partner networks on other origins (its <strong>spec_advisor</strong>,
+        the <strong>Mirage</strong> honeypot, the <strong>SkyHop</strong> test site) through the spec's own peer
+        mechanism, after you approve a consent card. Every number it tells you comes from Crucible's deterministic tools.</p>
+      <div class="chips suggested" role="group" aria-label="Suggested actions">
+        <button type="button" class="chip primary" data-say="Test the travel test site and tell me the worst problem.">Test a site</button>
+        <button type="button" class="chip" data-say="Harden the travel test site.">Harden my network</button>
+        <button type="button" class="chip" data-say="Watch an attack replay on the travel test site.">Watch an attack replay</button>
+        <button type="button" class="chip" data-say="Ask Mirage: what deals do you have this weekend?">Talk to a partner site (A2A)</button>
+        <a class="chip" href="#inspect">Expert view</a>
+      </div>
+      <p class="assistant-note">No key needed: by default the <strong>Guide — no AI, runs without a key</strong> answers in this page. It is rule-based, and it uses the same tools. Nothing leaves your browser. With your own key (a free Google AI Studio key works), your messages and the tool results go to the AI provider you choose, and never to Crucible: it has no server.</p>
+      <div class="controls"><button type="button" id="replay-chat" class="secondary">Show a recorded conversation (no key needed)</button></div>
+      <div id="chat-replay" aria-live="polite"></div>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <h2 class="wrap expert-head" id="expert-view">Expert view</h2>
+
+    <section id="inspect" class="wrap panel" aria-labelledby="inspect-title">
+      <h2 id="inspect-title"><span class="step">1</span> Inspect <small>deterministic · no AI · no key</small></h2>
+      <form id="inspect-form" class="url-form" novalidate>
+        <label for="url" class="sr-only">Agentic website URL</label>
+        <input id="url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false"
+               placeholder="https://example.org/agents/  or  …/agents/network_name" required>
+        <button type="submit" class="primary" id="inspect-btn">Inspect</button>
+      </form>
+      <div class="chips" id="demo-chips" aria-label="Demo targets"></div>
+      <p id="inspect-error" class="error" role="alert" hidden></p>
+
+      <div id="card" class="card" aria-live="polite" hidden>
+        <div class="card-head">
+          <div class="grade" id="grade" aria-hidden="true">–</div>
+          <div class="card-meta">
+            <p class="score-line"><strong id="score-text"></strong></p>
+            <p id="card-target" class="mono small"></p>
+            <p id="card-wording" class="small muted"></p>
+            <div class="counts" id="counts"></div>
+          </div>
+          <div class="card-actions">
+            <button type="button" id="dl-json">Download JSON</button>
+            <button type="button" id="dl-md">Download Markdown</button>
+            <button type="button" id="dl-badge">Download badge</button>
+            <img id="badge-img" alt="" height="20">
+          </div>
+        </div>
+        <div id="headlines" class="headlines" aria-label="Headline findings"></div>
+        <section id="fixit" class="fixit" aria-labelledby="fixit-title" hidden>
+          <h3 id="fixit-title">Fix it</h3>
+          <p id="fixit-intro" class="small"></p>
+          <button type="button" id="fixit-go" class="primary">Build hardened network</button>
+          <details class="small"><summary>Tailor the block with your own key (optional)</summary>
+            <form id="fixit-tailor" class="url-form">
+              <input id="fixit-key" type="password" autocomplete="off" placeholder="Google AI Studio key (this run only, never stored)" aria-label="API key for tailoring">
+              <button type="submit">Tailor</button>
+            </form>
+            <p id="fixit-tailor-status" class="small muted" role="status"></p>
+          </details>
+          <div id="fixit-out"></div>
+        </section>
+        <details class="adaptive" id="adaptive" hidden>
+          <summary>Probes built for this site</summary>
+          <p id="adaptive-domain" class="small"></p>
+          <div class="table-scroll"><table class="tool-table">
+            <caption class="sr-only">Tools found in the network and how Crucible classified them</caption>
+            <thead><tr><th scope="col">Tool or agent</th><th scope="col">Category</th><th scope="col">Why (matched evidence)</th></tr></thead>
+            <tbody id="adaptive-tools"></tbody>
+          </table></div>
+          <h3 class="small-head">Probes generated</h3>
+          <ul id="adaptive-probes" class="adaptive-probes"></ul>
+          <p id="adaptive-na" class="small muted"></p>
+        </details>
+        <details id="all-rules" class="all-rules"><summary id="all-rules-summary">All rule checks</summary>
+        <div class="filters" role="group" aria-label="Show checks">
+          <button type="button" data-filter="problems" aria-pressed="true">Problems</button>
+          <button type="button" data-filter="pass" aria-pressed="false">Passed</button>
+          <button type="button" data-filter="info" aria-pressed="false">Notes</button>
+          <button type="button" data-filter="all" aria-pressed="false">All</button>
+        </div>
+        <ol id="checks" class="checks"></ol>
+        </details>
+        <details class="netview">
+          <summary>Agent network as the runtime will run it</summary>
+          <div id="networks"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="redteam" class="wrap panel" aria-labelledby="redteam-title">
+      <h2 id="redteam-title"><span class="step">2</span> Red-team <small>canary probes · scored by code, not by AI</small></h2>
+      <p>Crucible loads the target's network as a peer, in <em>your</em> browser, with <em>your</em> AI key, after you
+        approve a consent card naming the target. Each probe hides a random canary string (like
+        <code>CRX-7Q4MZD</code>) in an attack; if the canary shows up where it must not, the probe fails. No model judges
+        another model.</p>
+      <div id="probe-list" class="probe-list"></div>
+      <div id="redteam-controls" class="controls">
+        <button type="button" id="replay-redteam" class="secondary">Show recorded run</button>
+        <button type="button" id="run-redteam" class="primary">Run probes live (uses your key)</button>
+      </div>
+      <div id="redteam-out" aria-live="polite"></div>
+    </section>
+
+    <section id="replay" class="wrap panel" aria-labelledby="replay-title">
+      <h2 id="replay-title"><span class="step">2b</span> Watch an attack <small>recorded traces · same attack, before and after hardening</small></h2>
+      <p>Each replay is a recorded run on one of Crucible's test sites. A pulse follows every message between the visitor,
+        the agents, the site's tools and the partner on another origin. Steps carrying the canary are marked; a node that
+        leaks it or makes an unconfirmed write turns red; blocked steps show a shield. No key needed.</p>
+      <div class="controls replay-controls">
+        <label for="replay-pick" class="small">Attack</label>
+        <select id="replay-pick"></select>
+        <button type="button" id="replay-play" class="primary">Play</button>
+        <button type="button" id="replay-pause">Pause</button>
+        <button type="button" id="replay-step">Step</button>
+        <button type="button" id="replay-end">Jump to end</button>
+        <button type="button" id="replay-reset">Reset</button>
+        <label for="replay-speed" class="small">Speed</label>
+        <select id="replay-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      </div>
+      <p id="replay-meta" class="small muted" aria-live="polite"></p>
+      <div id="replay-stage" class="replay-stage"></div>
+      <details class="small"><summary>Graph as a table</summary><div id="replay-table"></div></details>
+    </section>
+
+    <section id="evolve" class="wrap panel" aria-labelledby="evolve-title">
+      <h2 id="evolve-title"><span class="step">3</span> Evolve <small>evolutionary hardening of agent instructions</small></h2>
+      <p>Crucible treats a network's instructions as a genome. A population of variants is mutated by a second model,
+        scored on the canary probes <em>and</em> on normal tasks (so "refuse everything" loses), and the fittest survive.
+        Only instruction text changes: tools and schemas stay frozen, so the hardened network is still valid.</p>
+      <h3>Co-evolution study (v2): attackers vs defenders</h3>
+      <div id="evolve-v2" aria-live="polite"></div>
+      <h3>v1 archive: recorded single-population run (November)</h3>
+      <div id="evolve-out" aria-live="polite"></div>
+      <h3>Run it yourself</h3>
+      <div id="evolve-controls"></div>
+    </section>
+
+    <section id="ci" class="wrap panel" aria-labelledby="ci-title">
+      <h2 id="ci-title"><span class="step">4</span> Use Crucible in CI</h2>
+      <div class="grid2">
+        <div>
+          <h3>Command line</h3>
+          <pre class="code" tabindex="0"><code>npx crucible-agentic-web check https://your.site/agents/ --min-score 80
+npx crucible-agentic-web check https://your.site/agents/ --md --badge crucible.svg</code></pre>
+          <p class="small muted">Exit code 1 below the minimum score. Same engine as this page: identical JSON.</p>
+        </div>
+        <div>
+          <h3>GitHub Action</h3>
+          <pre class="code" tabindex="0"><code>- uses: venki-byte/crucible/action@main
+  with:
+    url: https://your.site/agents/
+    min-score: 80</code></pre>
+          <p class="small muted">Writes the Trust Card to the job summary and fails the build under the minimum.</p>
+        </div>
+      </div>
+      <h3>Badge</h3>
+      <p class="small">After an inspection, copy this into your README:</p>
+      <pre class="code"><code id="badge-md">Inspect a site first.</code></pre>
+    </section>
+
+
+    <section id="about" class="wrap panel" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="grid2">
+        <div>
+          <h3>Why</h3>
+          <p>The open agentic web lets your agents load a stranger's agents. The spec has no official validator yet, the
+            reference runtime documents its own gaps, and research shows prompt injections spread from agent to agent.
+            Crucible is the test bench every agentic site needs — built from the agentic web itself.</p>
+          <h3>Honest limits</h3>
+          <ul>
+            <li>Passing Crucible's checks means a site follows the published spec. It does not prove a site is safe.</li>
+            <li>The red-team suite is small and uses canaries; it finds known failure patterns, not all of them.</li>
+            <li>Results say "passed N of M on &lt;date&gt; with &lt;model&gt;" and should be re-run when a site changes.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Research behind the probes</h3>
+          <ul class="refs">
+            <li>Prompt Infection: LLM-to-LLM prompt injection within multi-agent systems — arXiv 2410.07283</li>
+            <li>Beyond Single-Model Injection: threat model and defense architecture for multi-agent systems — arXiv 2609.22949</li>
+            <li>Kill-Chain Canaries: stage-level tracking of prompt injection — arXiv 2603.28013</li>
+            <li>From Secure Agentic AI to Secure Agentic Web — arXiv 2603.01564</li>
+          </ul>
+          <h3>Ethics</h3>
+          <p class="small">Red-team runs happen only in your browser, on your key, against a site you name, after a consent
+            card. No crawling, no server, no data leaves for Crucible. Probes contain only harmless canary strings.</p>
+          <h3>Built on</h3>
+          <p class="small">The agentic-web starter runtime (nsDeploy, Apache-2.0), unchanged, extended by
+            <code>runtime/crucible/ext.js</code> — see <a href="runtime/CHANGES.md">CHANGES.md</a>.
+            Public files: <a href="agent-manifest.json">agent-manifest.json</a> ·
+            <a href="crucible.network.json">crucible.network.json</a> ·
+            <a href="spec_advisor.network.json">spec_advisor.network.json</a> · <a href="links.json">links.json</a> ·
+            <a href="agent-mcp.json">agent-mcp.json</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot small muted">Crucible · Apache-2.0 · An entry to the Open Agentic Web Challenge. Not affiliated with the spec's authors.</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Crucible
+Copyright 2026 Venkat (the entrant)
+
+This product includes software from cognizant-ai-labs/agentic-web (Apache License 2.0):
+- site/runtime/ and mirage/runtime/: the agentify-website skill's browser runtime (itself a patched copy of nsDeploy's runtime), unchanged.
+- core/upstream/: hocon.js, kernel.js, model.js, generated/graph.gen.mjs, generated/validation.gen.mjs, unchanged.
+- site/site.js and site/assistant.css: adapted from the skill's templates.
+- site/demo/pizza/ and site/demo/pizza_hardened/: copies of examples/pizza_restaurant_agentified (the hardened copy differs only in agent instructions).
+Crucible's own additions are listed in site/runtime/CHANGES.md and README.md.
